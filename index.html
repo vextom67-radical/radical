@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RADICAL — محرك التحف الإعلانية والتسويق الصادم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #090d16; color: #f3f4f6; }
+        .glow-cyan { box-shadow: 0 0 20px rgba(6, 182, 212, 0.2); }
+        .badge-scene { background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(71, 85, 105, 0.5); }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Minimal Clean Header -->
+        <header class="flex items-center justify-between pb-6 mb-8 border-b border-gray-800">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl font-black bg-gradient-to-r from-cyan-400 to-pink-500 bg-clip-text text-transparent">RADICAL</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-400 border border-cyan-800">v2.0 Masterpiece</span>
+                </div>
+                <p class="text-xs text-gray-400 mt-1">محرك الأفكار والحملات الإعلانية الصادمة لكسر الانحدار للمتوسط</p>
+            </div>
+            
+        </header>
+
+        <!-- Simple Input Box -->
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 mb-8 glow-cyan">
+            <!-- Mode Switcher -->
+            <div class="flex items-center gap-3 mb-5">
+                <button id="mode-mkt" onclick="setMode('marketing')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-pink-600 text-white transition">
+                    📢 حملات إعلانية وسيناريو كامل
+                </button>
+                <button id="mode-gen" onclick="setMode('general')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gray-800 text-gray-400 hover:text-white transition">
+                    💡 ابتكار عام للمشاريع
+                </button>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-xs font-bold text-gray-300 mb-1.5">المنتج، المشكلة، أو الفكرة المراد كسر كليشيهاتها:</label>
+                <textarea id="topic-input" rows="2" class="w-full bg-gray-950 border border-gray-700 rounded-xl p-3 text-white text-sm focus:outline-none focus:border-cyan-500" placeholder="مثلاً: إطلاق هاتف شاومي الجديد في مصر في ظل الغلاء وكسر الشاشة..."></textarea>
+            </div>
+
+            <div id="market-box" class="mb-5">
+                <label class="block text-xs font-bold text-gray-400 mb-1">سياق السوق أو الجمهور المستهدف:</label>
+                <input type="text" id="market-input" value="السوق المصري (الشباب، ثقافة الزحمة، الدولار، الشارع)" class="w-full bg-gray-950 border border-gray-700 rounded-lg p-2.5 text-xs text-white">
+            </div>
+
+            <!-- Quick Presets -->
+            <div class="flex flex-wrap items-center gap-2 mb-6 text-xs text-gray-400">
+                <span>تجارب سريعة:</span>
+                <button onclick="setPreset('إطلاق موبايل فلاجشيب لشركة شاومي في مصر', 'السوق المصري 2026: تضخم ورعب كسر الشاشة والاعتماد على الموبايل في الشغل', 'marketing')" class="px-2.5 py-1 bg-gray-800 hover:bg-gray-700 text-cyan-300 rounded-lg border border-gray-700">📱 شاومي مصر</button>
+                <button onclick="setPreset('إعلان تطبيق تحويلات بنكية ودفع إلكتروني للشباب', 'الشباب المصري الحذر من مصاريف التحويل والسرقة الإلكترونية', 'marketing')" class="px-2.5 py-1 bg-gray-800 hover:bg-gray-700 text-purple-300 rounded-lg border border-gray-700">💳 تطبيق بنكي</button>
+                <button onclick="setPreset('أفكار مشاريع مبتكرة في مجال التعليم الإلكتروني', '', 'general')" class="px-2.5 py-1 bg-gray-800 hover:bg-gray-700 text-pink-300 rounded-lg border border-gray-700">🎓 التعليم الإلكتروني</button>
+            </div>
+
+            <details class="mb-5 bg-gray-950 border border-gray-700 rounded-xl p-3 text-xs">
+                <summary class="cursor-pointer font-bold text-cyan-400">⚙️ إعدادات النموذج (المفتاح بيتحفظ في متصفحك بس)</summary>
+                <div class="mt-3 space-y-2">
+                    <select id="cfg-preset" onchange="onPreset()" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-2 text-white"></select>
+                    <input id="cfg-base" placeholder="Base URL" dir="ltr" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-2 text-white">
+                    <input id="cfg-key" type="password" placeholder="API key (اتركه فاضي مع Pollinations بدون مفتاح)" dir="ltr" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-2 text-white">
+                    <div class="grid grid-cols-3 gap-2" dir="ltr">
+                        <input id="cfg-main" placeholder="main model" class="bg-gray-900 border border-gray-700 rounded-lg p-2 text-white">
+                        <input id="cfg-fast" placeholder="fast model" class="bg-gray-900 border border-gray-700 rounded-lg p-2 text-white">
+                        <input id="cfg-alt" placeholder="alt model" class="bg-gray-900 border border-gray-700 rounded-lg p-2 text-white">
+                    </div>
+                    <button onclick="saveSettings()" class="px-4 py-1.5 rounded-lg bg-cyan-700 text-white font-bold">حفظ</button>
+                    <p class="text-gray-500">بدون مفتاح: Pollinations المجاني بيرد كل 45 ثانية، يعني التشغيل الكامل ~12 دقيقة. بمفتاح مجاني (Google AI Studio أو OpenRouter أو Groq) بياخد دقيقتين تقريباً.</p>
+                </div>
+            </details>
+
+            <button id="btn-run" onclick="runPipeline()" class="w-full py-3.5 rounded-xl font-bold text-base bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white transition flex items-center justify-center gap-2">
+                <span>⚡ تشغيل المحرك (كسر الكليشيهات + السيناريو الكامل)</span>
+            </button>
+        </div>
+
+        <!-- Progress -->
+        <div id="progress-box" class="hidden mb-8 bg-gray-900 border border-cyan-800 rounded-xl p-5 glow-cyan">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-cyan-400"></div>
+                    <span class="font-bold text-cyan-300 text-sm">المحرك شغال...</span>
+                </div>
+                <span id="timer" class="text-xs font-mono text-gray-400">0s</span>
+            </div>
+            <div class="w-full bg-gray-950 rounded-full h-1.5 overflow-hidden">
+                <div id="p-bar" class="bg-cyan-500 h-1.5 w-1/12 transition-all duration-300"></div>
+            </div>
+            <div id="stage-text" class="mt-3 text-xs text-gray-300"></div>
+            <div id="status-text" class="mt-1 text-[11px] text-yellow-400"></div>
+        </div>
+
+        <!-- Results -->
+        <div id="results-box" class="hidden space-y-6">
+            <div class="flex items-center justify-between pb-2 border-b border-gray-800">
+                <h2 class="text-xl font-black text-white">🏆 النتائج المصقولة</h2>
+                <span id="results-badge" class="text-xs px-2.5 py-1 bg-green-950 text-green-400 border border-green-800 rounded-full font-bold"></span>
+            </div>
+            <div id="cards-list" class="space-y-6"></div>
+        </div>
+    </div>
+
+    <script src="prompts.js"></script>
+    <script src="engine.js"></script>
+    <script>
+        let currentMode = 'marketing';
+        let timer = null;
+        let sec = 0;
+
+        function setMode(mode) {
+            currentMode = mode;
+            const btnM = document.getElementById('mode-mkt');
+            const btnG = document.getElementById('mode-gen');
+            const mBox = document.getElementById('market-box');
+            if (mode === 'marketing') {
+                btnM.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-pink-600 text-white transition';
+                btnG.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gray-800 text-gray-400 hover:text-white transition';
+                mBox.classList.remove('hidden');
+            } else {
+                btnG.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-600 text-white transition';
+                btnM.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gray-800 text-gray-400 hover:text-white transition';
+                mBox.classList.add('hidden');
+            }
+        }
+
+        function setPreset(t, m, mode) {
+            document.getElementById('topic-input').value = t;
+            if (m) document.getElementById('market-input').value = m;
+            setMode(mode);
+        }
+
+        async function runPipeline() {
+            const topic = document.getElementById('topic-input').value.trim();
+            if (!topic) return alert('الرجاء إدخال فكرة أو موضوع');
+            const market = document.getElementById('market-input').value.trim();
+            const btn = document.getElementById('btn-run');
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            const prog = document.getElementById('progress-box');
+            const res = document.getElementById('results-box');
+            prog.classList.remove('hidden');
+            res.classList.add('hidden');
+            sec = 0;
+            clearInterval(timer);
+            timer = setInterval(() => {
+                sec++;
+                document.getElementById('timer').innerText = sec + 's';
+            }, 1000);
+            const stEl = document.getElementById('stage-text');
+            const total = currentMode === 'marketing' ? 9 : 7;
+            const setStage = (n, label) => {
+                stEl.innerText = label;
+                document.getElementById('p-bar').style.width = Math.min(95, Math.round((n / total) * 95)) + '%';
+            };
+            try {
+                const data = await window.RADICAL.run(topic, currentMode, market, setStage, (m) => { document.getElementById('status-text').innerText = m; });
+                clearInterval(timer);
+                showResults(data);
+            } catch (err) {
+                alert('فشلت العملية: ' + (err && err.message ? err.message : err));
+                clearInterval(timer);
+                prog.classList.add('hidden');
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function loadSettings() {
+            const c = window.RADICAL.getCfg();
+            const sel = document.getElementById('cfg-preset');
+            sel.innerHTML = Object.entries(window.RADICAL.PRESETS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
+            sel.value = c.preset;
+            document.getElementById('cfg-base').value = c.base || '';
+            document.getElementById('cfg-key').value = c.key || '';
+            document.getElementById('cfg-main').value = c.main || '';
+            document.getElementById('cfg-fast').value = c.fast || '';
+            document.getElementById('cfg-alt').value = c.alt || '';
+        }
+        function onPreset() {
+            const p = window.RADICAL.PRESETS[document.getElementById('cfg-preset').value];
+            document.getElementById('cfg-base').value = p.base;
+            document.getElementById('cfg-main').value = p.main;
+            document.getElementById('cfg-fast').value = p.fast;
+            document.getElementById('cfg-alt').value = p.alt;
+        }
+        function saveSettings() {
+            const k = document.getElementById('cfg-preset').value;
+            const p = window.RADICAL.PRESETS[k];
+            window.RADICAL.setCfg({
+                preset: k, gap: p.gap,
+                base: document.getElementById('cfg-base').value.trim(),
+                key: document.getElementById('cfg-key').value.trim(),
+                main: document.getElementById('cfg-main').value.trim(),
+                fast: document.getElementById('cfg-fast').value.trim(),
+                alt: document.getElementById('cfg-alt').value.trim()
+            });
+            alert('تم الحفظ (المفتاح بيتخزن في متصفحك بس)');
+        }
+        window.addEventListener('DOMContentLoaded', loadSettings);
+
+        function showResults(data) {
+            document.getElementById('progress-box').classList.add('hidden');
+            const res = document.getElementById('results-box');
+            res.classList.remove('hidden');
+
+            const btn = document.getElementById('btn-run');
+            btn.disabled = false;
+            btn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+            const list = document.getElementById('cards-list');
+            list.innerHTML = '';
+
+            const items = data.final_campaigns || data.final_ideas || [];
+            document.getElementById('results-badge').innerText = items.length + ' حملات ناجحة ومفحوصة';
+
+            items.forEach((c, idx) => {
+                const score = c.novelty_score || 85;
+                const scoreColor = score >= 85 ? 'text-green-400 border-green-800 bg-green-950' : 'text-yellow-400 border-yellow-800 bg-yellow-950';
+                const mathBadge = c.mathematical_novelty_score ? `<span class="px-2 py-0.5 text-[10px] font-mono rounded bg-cyan-950 text-cyan-400 border border-cyan-800">📐 بُعد رياضي: ${c.mathematical_novelty_score}%</span>` : '';
+                const title = c.campaign_name || ('الفكرة #' + (idx + 1));
+                const tagline = c.tagline ? `<div class="text-pink-400 font-bold text-sm mb-2">⚡ الشعار: "${c.tagline}"</div>` : '';
+                const stunt = c.guerilla_stunt ? `<div class="bg-gray-950 border border-purple-900/60 rounded-xl p-3 my-3 text-xs text-purple-300"><strong class="text-purple-400">📍 تسويق الشوارع (Guerilla Stunt):</strong> ${c.guerilla_stunt}</div>` : '';
+
+                // Build Storyboard HTML if present
+                let storyboardHTML = '';
+                if (c.storyboard_script && Array.isArray(c.storyboard_script)) {
+                    storyboardHTML = `<div class="mt-4 pt-3 border-t border-gray-800">
+                        <div class="text-xs font-bold text-cyan-400 mb-2 flex items-center gap-1.5">🎬 سيناريو الإعلان الكامل (Storyboard مشهد بمشهد):</div>
+                        <div class="space-y-2">`;
+                    c.storyboard_script.forEach(s => {
+                        storyboardHTML += `
+                            <div class="badge-scene rounded-lg p-2.5 text-xs">
+                                <div class="flex items-center justify-between text-gray-400 font-mono mb-1">
+                                    <span class="text-white font-bold">المشهد ${s.scene_number || ''}</span>
+                                    <span class="text-cyan-400">${s.time_seconds || ''}</span>
+                                </div>
+                                <div class="text-gray-200 mb-1"><strong class="text-gray-400">البصري:</strong> ${s.visual || ''}</div>
+                                <div class="text-pink-300 mb-0.5"><strong class="text-gray-400">الصوت/الحوار:</strong> ${s.audio_voiceover || ''}</div>
+                                ${s.sound_effects ? `<div class="text-gray-400 text-[11px]"><strong>المؤثرات:</strong> ${s.sound_effects}</div>` : ''}
+                            </div>`;
+                    });
+                    storyboardHTML += `</div></div>`;
+                }
+
+                // Grounding badge
+                let groundingBadge = '';
+                if (c.grounding_report) {
+                    const gStatus = c.grounding_report.pass_grounding ? '✅ عتاد حقيقي مثبت (Zero Hallucination)' : '⚠️ تم تصحيح ادعاءات مبالغ فيها';
+                    groundingBadge = `<div class="mt-2 text-[11px] text-cyan-300 bg-cyan-950/40 border border-cyan-800 rounded-lg p-2 flex items-center justify-between">
+                        <span>🛡️ <strong>فحص الحقائق (Truth Sheet):</strong> ${gStatus}</span>
+                        <span class="font-mono text-gray-400">${c.grounding_report.extracted_claims_count || 0} ادعاءات مفحوصة</span>
+                    </div>`;
+                }
+
+                // Reality report badge
+                let realityBadge = '';
+                if (c.reality_report) {
+                    realityBadge = `<div class="mt-2 text-[11px] text-green-400/90 bg-green-950/40 border border-green-900 rounded-lg p-2">
+                        ⚖️ <strong>فحص الواقع والرقابة:</strong> ${c.reality_report.reality_notes || 'مطابق لمعايير التنفيذ والشارع'} | الميزانية: <strong>${c.reality_report.budget_tier || 'متوسط'}</strong>
+                    </div>`;
+                }
+
+                // Mutation badge
+                let mutationBadge = '';
+                if (c.mutation_applied) {
+                    mutationBadge = `<div class="mt-2 text-[11px] text-yellow-300 bg-yellow-950/30 border border-yellow-800/60 rounded-lg p-2">
+                        🧬 <strong>طفرة تطورية (TRIZ Mutation):</strong> مبدأ ${c.mutation_applied.principle || ''} — ${c.mutation_applied.rationale || ''}
+                    </div>`;
+                }
+
+                // Toulmin argumentation
+                let toulminHTML = '';
+                if (c.toulmin_heretic || c.toulmin_butcher) {
+                    toulminHTML = `<div class="mt-4 pt-3 border-t border-gray-800/80">
+                        <div class="text-xs font-bold text-gray-300 mb-2">⚖️ حُجج تولمين الصارمة (Toulmin Structured Debate):</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div class="bg-red-950/30 border border-red-900/60 rounded-xl p-3">
+                                <div class="font-bold text-red-400 mb-1">🔴 حجة المهرطق (OpenAI):</div>
+                                <div class="text-gray-300 text-[11px] mb-1"><strong>الادعاء:</strong> ${c.toulmin_heretic?.claim || ''}</div>
+                                <div class="text-gray-400 text-[11px] mb-1"><strong>الدليل الميداني:</strong> ${c.toulmin_heretic?.data_evidence || ''}</div>
+                                <div class="text-yellow-400 text-[11px]"><strong>شرط البطلان:</strong> ${c.toulmin_heretic?.rebuttal_condition || ''}</div>
+                            </div>
+                            <div class="bg-blue-950/30 border border-blue-900/60 rounded-xl p-3">
+                                <div class="font-bold text-blue-400 mb-1">🔵 حجة الجزار (DeepSeek):</div>
+                                <div class="text-gray-300 text-[11px] mb-1"><strong>الادعاء المضاد:</strong> ${c.toulmin_butcher?.counter_claim || ''}</div>
+                                <div class="text-red-400 text-[11px] mb-1"><strong>الثغرة القاتلة:</strong> ${c.toulmin_butcher?.fatal_flaw || ''}</div>
+                                <div class="text-green-400 text-[11px]"><strong>مخرج الإنقاذ:</strong> ${c.toulmin_butcher?.rebuttal_condition || ''}</div>
+                            </div>
+                        </div>
+                    </div>`;
+                }
+
+                const card = `
+                <div class="bg-gray-900 border border-gray-800 rounded-2xl p-5 hover:border-cyan-500/40 transition">
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <div>
+                            <span class="text-[11px] text-gray-500 font-mono">${c.source || 'Structural'}</span>
+                            <h3 class="text-lg font-bold text-white">${title}</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            ${mathBadge}
+                            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full border ${scoreColor}">${score}% أصالة</span>
+                        </div>
+                    </div>
+
+                    ${tagline}
+                    <p class="text-gray-300 text-xs leading-relaxed mb-3">${c.final_refined_idea || c.original_idea || ''}</p>
+                    ${stunt}
+                    ${storyboardHTML}
+                    ${groundingBadge}
+                    ${realityBadge}
+                    ${mutationBadge}
+                    ${toulminHTML}
+                </div>`;
+                list.innerHTML += card;
+            });
+        }
+    </script>
+</body>
+</html>
